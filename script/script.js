@@ -20,30 +20,33 @@ formAnswers.innerHTML = `
   </div>
 `;
 
-const checkButtons = () => {
-  if (numberQuestion === 0) {
-    prevBtn.style.display = "none";
-  } else if (numberQuestion > 0) {
-    prevBtn.style.display = "inline-block";
-  }
-
-  if (numberQuestion === questions.length - 1) {
-    nextBtn.style.display = "none";
-  } else {
-    nextBtn.style.display = "inline-block";
+const renderQuestion = () => {
+  switch (numberQuestion) {
+    case 0:
+      prevBtn.style.display = "none";
+      nextBtn.style.display = "inline-block";
+      break;
+    case questions.length - 1:
+      prevBtn.style.display = "inline-block";
+      nextBtn.style.display = "none";
+      break;
+    default:
+      prevBtn.style.display = "inline-block";
+      nextBtn.style.display = "inline-block";
+      break;
   }
 };
 
-checkButtons();
+renderQuestion();
 
 nextBtn.onclick = () => {
   numberQuestion++;
-  checkButtons();
+  renderQuestion();
 };
 
 prevBtn.onclick = () => {
   numberQuestion--;
-  checkButtons();
+  renderQuestion();
 };
 
 btnOpenModal.addEventListener("click", () => {
